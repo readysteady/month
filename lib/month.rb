@@ -228,21 +228,17 @@ def Month.now
   Month(Time.now)
 end
 
-class Month
-  module Methods
-    Date::MONTHNAMES.each_with_index do |name, number|
-      next if name.nil?
-
-      define_method(name) do |*args|
-        case args.length
-        when 1
-          Month.new(args.first, number)
-        when 2
-          Date.new(args[1], number, args[0])
-        else
-          raise ArgumentError, 'too many arguments'
-        end
-      end
-    end
-  end
+module Month::Methods
+  def January(a, b = nil); b.nil? ? Month.new(a, 1) : Date.new(b, 1, a); end
+  def February(a, b = nil); b.nil? ? Month.new(a, 2) : Date.new(b, 2, a); end
+  def March(a, b = nil); b.nil? ? Month.new(a, 3) : Date.new(b, 3, a); end
+  def April(a, b = nil); b.nil? ? Month.new(a, 4) : Date.new(b, 4, a); end
+  def May(a, b = nil); b.nil? ? Month.new(a, 5) : Date.new(b, 5, a); end
+  def June(a, b = nil); b.nil? ? Month.new(a, 6) : Date.new(b, 6, a); end
+  def July(a, b = nil); b.nil? ? Month.new(a, 7) : Date.new(b, 7, a); end
+  def August(a, b = nil); b.nil? ? Month.new(a, 8) : Date.new(b, 8, a); end
+  def September(a, b = nil); b.nil? ? Month.new(a, 9) : Date.new(b, 9, a); end
+  def October(a, b = nil); b.nil? ? Month.new(a, 10) : Date.new(b, 10, a); end
+  def November(a, b = nil); b.nil? ? Month.new(a, 11) : Date.new(b, 11, a); end
+  def December(a, b = nil); b.nil? ? Month.new(a, 12) : Date.new(b, 12, a); end
 end
