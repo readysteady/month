@@ -13,6 +13,10 @@ Using RubyGems:
 
     $ gem install month
 
+Using Spinel:
+
+    $ spin add month --git https://github.com/readysteady/month
+
 
 ## Feature tour
 
