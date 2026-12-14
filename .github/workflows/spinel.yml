@@ -1,0 +1,22 @@
+name: Test with spinel
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v6
+
+    - name: Build spinel
+      run: |
+        git clone -q --depth 1 --branch 2026.11.29 https://github.com/matz/spinel spinel
+        cd spinel
+        make deps
+        make -j"$(nproc)"
+
+    - name: Run tests
+      run: |
+        ./spinel/bin/spinel --version
+        ./spinel/bin/spin test
